@@ -17,6 +17,7 @@ const FIELD_GROUPS: DevFieldGroup[] = [
   {
     fields: [
       { key: "Title", kind: "text", label: "Title" },
+      { key: "SortOrder", kind: "text", label: "Sort order" },
       {
         key: "idProduction",
         kind: "relation",
@@ -27,15 +28,38 @@ const FIELD_GROUPS: DevFieldGroup[] = [
   },
   {
     fields: [
+      { key: "PageRangeStart", kind: "text", label: "First page" },
+      { key: "PageRangeEnd", kind: "text", label: "Last page" },
+    ],
+  },
+  {
+    fields: [
       {
         key: "Description",
         kind: "textarea",
-        label: "Description / page range",
+        label: "Description",
         span2: true,
       },
     ],
   },
 ];
+
+// "7–8" for a range, "4" when a scene starts and ends on the same page,
+// "—" when no pages are set.
+const formatPageRange = (
+  start: string | number,
+  end: string | number
+): string => {
+  const first = String(start).trim();
+  const last = String(end).trim();
+  if (!(first || last)) {
+    return "—";
+  }
+  if (!last || first === last) {
+    return first || last;
+  }
+  return first ? `${first}–${last}` : last;
+};
 
 const SCENES_QUERY_KEY = ["dev-scenes-bundle"];
 
@@ -125,7 +149,10 @@ export const ScenesTab = () => {
     queryFn: async () => {
       const scenes = await emptyOnNoRecords(() =>
         ScenesLayout.list({
-          sort: [{ fieldName: "Title", sortOrder: "ascend" }],
+          sort: [
+            { fieldName: "idProduction", sortOrder: "ascend" },
+            { fieldName: "SortOrder", sortOrder: "ascend" },
+          ],
         })
       );
       const productions = await emptyOnNoRecords(() =>
@@ -235,8 +262,10 @@ export const ScenesTab = () => {
           <table className="w-full min-w-[640px] text-sm">
             <thead>
               <tr className="bg-muted text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                <th className="px-4 py-3">#</th>
                 <th className="px-4 py-3">Title</th>
                 <th className="px-4 py-3">Show</th>
+                <th className="px-4 py-3">Pages</th>
                 <th className="px-4 py-3">Description</th>
                 <th className="px-4 py-3">Characters</th>
                 <th className="px-4 py-3">id</th>
@@ -251,11 +280,17 @@ export const ScenesTab = () => {
                     onClick={() => setSelectedRecordId(s.recordId)}
                     className="cursor-pointer border-t border-border hover:bg-gold-100 transition-colors"
                   >
+                    <td className="px-4 py-3 text-muted-foreground">
+                      {f.SortOrder || "—"}
+                    </td>
                     <td className="px-4 py-3 font-semibold">
                       {f.Title || "Untitled"}
                     </td>
                     <td className="px-4 py-3 text-muted-foreground">
                       {productionsById.get(f.idProduction) || "Unknown show"}
+                    </td>
+                    <td className="px-4 py-3 whitespace-nowrap text-muted-foreground">
+                      {formatPageRange(f.PageRangeStart, f.PageRangeEnd)}
                     </td>
                     <td className="px-4 py-3 max-w-xs truncate text-muted-foreground">
                       {f.Description || "—"}
@@ -274,7 +309,7 @@ export const ScenesTab = () => {
               {filtered.length === 0 && (
                 <tr>
                   <td
-                    colSpan={5}
+                    colSpan={7}
                     className="px-4 py-12 text-center text-sm text-muted-foreground"
                   >
                     No scenes match your search.
