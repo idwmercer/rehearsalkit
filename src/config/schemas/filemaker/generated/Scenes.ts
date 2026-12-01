@@ -9,6 +9,9 @@ import { z } from "zod/v4";
 // prettier-ignore
 export const ZScenes = z.object({
     "Description": z.string(),
+    "PageRangeEnd": z.union([z.string(), z.number()]),
+    "PageRangeStart": z.union([z.string(), z.number()]),
+    "SortOrder": z.union([z.string(), z.number()]),
     "Title": z.string(),
     "id": z.string(),
     "idProduction": z.string(),
