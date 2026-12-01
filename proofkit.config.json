@@ -28,6 +28,7 @@
       { "layoutName": "RehearsalSessions_api", "schemaName": "RehearsalSessions" },
       { "layoutName": "RehearsalSessionScenes_api", "schemaName": "RehearsalSessionScenes" },
       { "layoutName": "SessionCastCalls_api", "schemaName": "SessionCastCalls" },
+      { "layoutName": "Performances_api", "schemaName": "Performances" },
       { "layoutName": "KitVersion_api", "schemaName": "KitVersion" }
     ]
   },

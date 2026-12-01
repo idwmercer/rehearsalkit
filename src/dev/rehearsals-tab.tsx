@@ -102,6 +102,7 @@ const fmtTime = (t: string) => {
 export const RehearsalsTab = () => {
   const queryClient = useQueryClient();
   const [search, setSearch] = useState("");
+  const [typeFilter, setTypeFilter] = useState("");
   const [selectedRecordId, setSelectedRecordId] = useState<string | null>(null);
   const [creating, setCreating] = useState(false);
 
@@ -162,6 +163,9 @@ export const RehearsalsTab = () => {
   const q = search.toLowerCase();
   const filtered = sessions.filter((s) => {
     const show = productionsById.get(s.fieldData.idProduction) ?? "";
+    if (typeFilter && s.fieldData.SessionType !== typeFilter) {
+      return false;
+    }
     return (
       !q ||
       [
@@ -219,6 +223,19 @@ export const RehearsalsTab = () => {
           className="w-full max-w-sm rounded-xl border border-border bg-card px-3.5 py-2 text-base md:text-sm focus:border-navy-500 focus:bg-card focus:outline-none focus:ring-4 focus:ring-orange-500/30"
         />
         <div className="flex items-center gap-3">
+          <select
+            aria-label="Filter by session type"
+            value={typeFilter}
+            onChange={(e) => setTypeFilter(e.target.value)}
+            className="rounded-xl border border-border bg-card px-3 py-2 text-base md:text-sm"
+          >
+            <option value="">All types</option>
+            {SESSION_TYPE_OPTIONS.map((t) => (
+              <option key={t} value={t}>
+                {t}
+              </option>
+            ))}
+          </select>
           <span className="text-sm text-muted-foreground">
             {filtered.length} of {sessions.length} records
           </span>
