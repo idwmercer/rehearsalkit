@@ -22,6 +22,7 @@ import { CharactersTab } from "./dev/characters-tab";
 import { ConflictsTab } from "./dev/conflicts-tab";
 import { DashboardTab } from "./dev/dashboard-tab";
 import { PreferencesTab } from "./dev/preferences-tab";
+import { PerformancesTab } from "./dev/performances-tab";
 import { RehearsalsTab } from "./dev/rehearsals-tab";
 import { ScenesTab } from "./dev/scenes-tab";
 import { ShowsTab } from "./dev/shows-tab";
@@ -37,6 +38,7 @@ type TabKey =
   | "characters"
   | "scenes"
   | "rehearsals"
+  | "performances"
   | "assignments"
   | "cast"
   | "conflicts"
@@ -57,6 +59,7 @@ const TABS: TabSpec[] = [
   { key: "characters", label: "Characters" },
   { key: "scenes", label: "Scenes" },
   { key: "rehearsals", label: "Rehearsals" },
+  { key: "performances", label: "Performances" },
   { key: "assignments", label: "Assignments" },
   { key: "cast", label: "Cast" },
   { key: "conflicts", label: "Conflicts" },
@@ -287,6 +290,7 @@ export const DevApp = () => {
         {tab === "characters" && <CharactersTab />}
         {tab === "scenes" && <ScenesTab />}
         {tab === "rehearsals" && <RehearsalsTab />}
+        {tab === "performances" && <PerformancesTab />}
         {tab === "assignments" && <AssignmentsTab />}
         {tab === "cast" && <CastTab />}
         {tab === "conflicts" && <ConflictsTab />}

@@ -14,4 +14,5 @@ export { client as BlackoutsLayout } from "./Blackouts";
 export { client as RehearsalSessionsLayout } from "./RehearsalSessions";
 export { client as RehearsalSessionScenesLayout } from "./RehearsalSessionScenes";
 export { client as SessionCastCallsLayout } from "./SessionCastCalls";
+export { client as PerformancesLayout } from "./Performances";
 export { client as KitVersionLayout } from "./KitVersion";
